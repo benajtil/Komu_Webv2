@@ -18,6 +18,7 @@ Thumbs.db
 
 # PHP config (IMPORTANT)
 Komu_api/config/database.local.php
+Komu_api/uploads/valid_ids/
 
 # Uploads (VERY IMPORTANT - user IDs)
 Komu_api/uploads/
