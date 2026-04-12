@@ -1,5 +1,4 @@
-import { Routes, Route, Navigate } from "react-router-dom";
-import Navbar from "./components/Navbar";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import ProtectedRoute from "./components/ProtectedRoute";
 import RoleProtectedRoute from "./components/RoleProtectedRoute";
 import LoginPage from "./pages/LoginPage";
@@ -9,31 +8,76 @@ import VerificationDashboardPage from "./pages/VerificationDashboardPage";
 import AdminDashboardPage from "./pages/AdminDashboardPage";
 import SearchResultsPage from "./pages/SeachResultsPage";
 import ProfilePage from "./pages/ProfilePage";
+import EditProfilePage from "./pages/EditProfilePage";
+import ProfileSettingsPage from "./pages/ProfileSettingsPage";
+import TopNavbar from "./components/TopNavbar";
 
 export default function App() {
+  const location = useLocation();
+
+  const hideNavbarRoutes = ["/login", "/register"];
+  const shouldHideNavbar = hideNavbarRoutes.includes(location.pathname);
+
   return (
     <div className="app-shell">
-      <Navbar />
+      {!shouldHideNavbar && <TopNavbar />}
 
       <main className="app-main">
         <Routes>
           <Route path="/" element={<Navigate to="/feed" replace />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
-          <Route path="/search" element={<SearchResultsPage />} />
+
           <Route
-            path="/profile/:id"
+            path="/search"
+            element={
+              <ProtectedRoute>
+                <SearchResultsPage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/feed"
+            element={
+              <ProtectedRoute>
+                <FeedPage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/profile"
             element={
               <ProtectedRoute>
                 <ProfilePage />
               </ProtectedRoute>
             }
           />
+
           <Route
-            path="/feed"
+            path="/profile/edit"
             element={
               <ProtectedRoute>
-                <FeedPage />
+                <EditProfilePage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/profile/settings"
+            element={
+              <ProtectedRoute>
+                <ProfileSettingsPage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/profile/:id"
+            element={
+              <ProtectedRoute>
+                <ProfilePage />
               </ProtectedRoute>
             }
           />
@@ -48,6 +92,7 @@ export default function App() {
               </RoleProtectedRoute>
             }
           />
+
           <Route
             path="/verification"
             element={

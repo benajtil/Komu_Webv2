@@ -4,10 +4,16 @@
     box-sizing: border-box;
 }
 
+html,
+body,
+#root {
+    min-height: 100%;
+}
+
 body {
-    background: #eef2f7;
-    color: #1f2937;
-    font-family: Arial, sans-serif;
+    background: var(--color-bg-app);
+    color: var(--color-text);
+    font-family: var(--font-primary);
 }
 
 a {
@@ -17,8 +23,13 @@ a {
 
 button,
 input,
-textarea {
+textarea,
+select {
     font: inherit;
+}
+
+img {
+    max-width: 100%;
 }
 
 .app-shell {
@@ -26,7 +37,7 @@ textarea {
 }
 
 .app-main {
-    max-width: 1200px;
+    max-width: var(--container-width);
     margin: 0 auto;
     padding: 24px 16px;
 }
@@ -36,4 +47,14 @@ textarea {
     justify-content: center;
     align-items: center;
     min-height: 60vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    color: var(--color-text-strong);
 }

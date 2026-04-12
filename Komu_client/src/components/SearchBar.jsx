@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { searchPeopleSuggestions } from "../services/searchService";
 import { officialRoleMeta } from "../utils/officialRoleMeta";
 import "../assets/search-bar.css"
+import { FaSearch } from "react-icons/fa";
 
 export default function SearchBar() {
     const [query, setQuery] = useState("");
@@ -36,10 +37,12 @@ export default function SearchBar() {
 
     return (
         <div className="searchbar">
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} className="search-form">
+                <FaSearch className="search-icon" />
                 <input
+
                     type="text"
-                    placeholder="Search people..."
+                    placeholder="Search something..."
                     value={query}
                     onChange={(e) => {
                         setQuery(e.target.value);

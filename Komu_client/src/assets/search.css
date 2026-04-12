@@ -6,11 +6,11 @@
 
 .search-bar-card,
 .search-results-card {
-    background: #ffffff;
-    border-radius: 18px;
+    background: var(--color-bg-surface);
+    border-radius: var(--radius-2xl);
     padding: 18px;
-    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
-    border: 1px solid #e5e7eb;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--color-border-soft);
 }
 
 .search-bar-row {
@@ -21,31 +21,32 @@
 
 .search-input {
     flex: 1;
-    border: 1px solid #d1d5db;
-    border-radius: 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
     padding: 12px 14px;
-    background: #f9fafb;
+    background: var(--color-bg-soft);
+    color: var(--color-text);
 }
 
 .search-input:focus {
     outline: none;
-    border-color: #2563eb;
-    background: #ffffff;
+    border-color: var(--color-primary);
+    background: var(--color-bg-surface);
 }
 
 .search-clear-btn {
     border: none;
-    background: #e5e7eb;
+    background: var(--color-border-soft);
     color: #111827;
     padding: 10px 14px;
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     cursor: pointer;
     font-weight: 600;
 }
 
 .search-scope-note {
     margin-top: 10px;
-    color: #6b7280;
+    color: var(--color-text-muted);
     font-size: 0.92rem;
 }
 
@@ -60,9 +61,9 @@
 }
 
 .search-item {
-    border: 1px solid #e5e7eb;
-    background: #f9fafb;
-    border-radius: 14px;
+    border: 1px solid var(--color-border-soft);
+    background: var(--color-bg-soft);
+    border-radius: var(--radius-xl);
     padding: 12px;
     margin-bottom: 10px;
 }
@@ -76,16 +77,16 @@
 }
 
 .search-item__content {
-    color: #374151;
+    color: var(--color-text-soft);
     margin: 6px 0;
     line-height: 1.5;
 }
 
 .activity-type-pill {
-    background: #dbeafe;
-    color: #1d4ed8;
+    background: var(--color-primary-soft);
+    color: var(--color-primary-hover);
     padding: 4px 8px;
-    border-radius: 999px;
+    border-radius: var(--radius-full);
     font-size: 0.78rem;
     font-weight: 700;
     text-transform: capitalize;

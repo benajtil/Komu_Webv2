@@ -1,12 +1,26 @@
 <?php
+
 $host = "localhost";
-$db = "komu_db";
-$user = "your_username";
-$pass = "your_password";
+$port = "5432";
+$dbname = "Komu";
+$user = "postgres";
+$password = "";
 
 try {
-    $pdo = new PDO("pgsql:host=$host;dbname=$db", $user, $pass);
+    $pdo = new PDO(
+        "pgsql:host=$host;port=$port;dbname=$dbname",
+        $user,
+        $password
+    );
+
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-    die("Database connection failed");
+    http_response_code(500);
+    echo json_encode([
+        "success" => false,
+        "message" => "Database connection failed",
+        "error" => $e->getMessage()
+    ]);
+    exit;
 }

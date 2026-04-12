@@ -11,7 +11,7 @@ import "../assets/feed.css";
 import "../assets/role-badges.css";
 import { officialRoleMeta } from "../utils/officialRoleMeta";
 import SearchBar from "../components/SearchBar";
-
+const API_BASE_URL = "http://localhost:8000";
 export default function FeedPage() {
     const { user } = useAuth();
     const [content, setContent] = useState("");
@@ -19,7 +19,34 @@ export default function FeedPage() {
     const [editingPostId, setEditingPostId] = useState(null);
     const [editContent, setEditContent] = useState("");
     const [openMenuId, setOpenMenuId] = useState(null);
+    const formatTimeAgo = (dateString) => {
+        const date = new Date(dateString);
+        const now = new Date();
 
+        const seconds = Math.floor((now - date) / 1000);
+
+        if (isNaN(seconds)) return dateString;
+        if (seconds < 60) return "Just now";
+
+        const intervals = [
+            { label: "year", seconds: 31536000 },
+            { label: "month", seconds: 2592000 },
+            { label: "week", seconds: 604800 },
+            { label: "day", seconds: 86400 },
+            { label: "hour", seconds: 3600 },
+            { label: "minute", seconds: 60 },
+        ];
+
+        for (const interval of intervals) {
+            const count = Math.floor(seconds / interval.seconds);
+
+            if (count >= 1) {
+                return `${count} ${interval.label}${count > 1 ? "s" : ""} ago`;
+            }
+        }
+
+        return "Just now";
+    };
 
     const loadPosts = async () => {
         if (!user?.barangay_id) return;
@@ -100,7 +127,7 @@ export default function FeedPage() {
     return (
         <div className="feed-layout">
             <section className="feed-main">
-                <SearchBar />
+
                 <div className="composer-card">
                     <h2>Barangay Feed</h2>
                     <form onSubmit={handleCreatePost}>
@@ -136,15 +163,37 @@ export default function FeedPage() {
                                     <div className="post-card__header">
 
                                         <div className="post-card__identity">
-                                            {badge && (
-                                                <div>
-                                                    <span className={badge.className}>
-                                                        {badge.label}
-                                                    </span>
-                                                </div>
-                                            )}
-                                            <h4>{post.first_name} {post.last_name}</h4>
-                                            <span className="post-card__username">@{post.username}</span>
+
+                                            <div className="post-card__profile-picture">
+                                                {post.profile_picture_url ? (
+                                                    <img
+                                                        src={`${API_BASE_URL}${post.profile_picture_url}`}
+                                                        alt={`${post.first_name} ${post.last_name}`}
+                                                        className="post-avatar-image"
+                                                    />
+                                                ) : (
+                                                    <div className="post-avatar-fallback">
+                                                        {post.first_name?.charAt(0)}
+                                                        {post.last_name?.charAt(0)}
+                                                    </div>
+                                                )}
+                                            </div>
+
+                                            <div className="post-card__user-meta">
+                                                <h4>
+                                                    {badge && (
+                                                        <div>
+                                                            <span className={badge.className}>
+                                                                {badge.label}
+                                                            </span>
+                                                        </div>
+                                                    )}
+                                                    {post.first_name} {post.last_name}
+                                                </h4>
+                                                <span className="post-card__username">@{post.username}</span>
+
+                                            </div>
+
                                         </div>
 
                                         {isOwner && (
@@ -195,8 +244,7 @@ export default function FeedPage() {
                                     ) : (
                                         <>
                                             <p className="post-card__content">{post.content}</p>
-                                            <small className="post-card__time">{post.created_at}</small>
-                                        </>
+                                            <small className="post-card__time">{formatTimeAgo(post.created_at)}</small>                                        </>
                                     )}
 
                                     <CommentsSection postId={post.id} isLoggedIn={!!user} />
@@ -212,7 +260,7 @@ export default function FeedPage() {
                     <h3>Community</h3>
                     <p><strong>User:</strong> {user?.username}</p>
                     <p><strong>Role:</strong> {user?.role}</p>
-                    <p><strong>Barangay ID:</strong> {user?.barangay_id}</p>
+                    <p><strong>Barangay Name:</strong> {user?.barangay_name}</p>
                 </div>
 
                 <div className="sidebar-card" style={{ marginTop: "16px" }}>

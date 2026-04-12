@@ -16,9 +16,12 @@ $stmt = $pdo->prepare("
         comments.user_id,
         comments.content,
         comments.created_at,
-        users.username,
         users.first_name,
-        users.last_name
+        users.last_name,
+        users.username,
+        users.official_role,
+        users.official_role_verified,
+        users.profile_picture_url
     FROM comments
     INNER JOIN users ON comments.user_id = users.id
     WHERE comments.post_id = :post_id

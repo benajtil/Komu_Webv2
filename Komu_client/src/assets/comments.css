@@ -1,13 +1,13 @@
 .comments {
     margin-top: 18px;
     padding-top: 14px;
-    border-top: 1px solid #e5e7eb;
+    border-top: 1px solid var(--color-border-soft);
 }
 
 .comments__title {
     margin-bottom: 10px;
     font-size: 0.95rem;
-    color: #374151;
+    color: var(--color-text-soft);
 }
 
 .comments__form {
@@ -18,30 +18,31 @@
 
 .comments__form input {
     flex: 1;
-    border: 1px solid #d1d5db;
-    border-radius: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
     padding: 10px 12px;
-    background: #f9fafb;
+    background: var(--color-bg-soft);
+    color: var(--color-text);
 }
 
 .comments__form input:focus {
     outline: none;
-    border-color: #2563eb;
-    background: #ffffff;
+    border-color: var(--color-primary);
+    background: var(--color-bg-surface);
 }
 
 .comments__form button {
     border: none;
-    background: #2563eb;
-    color: white;
+    background: var(--color-primary);
+    color: var(--color-text-white);
     padding: 10px 14px;
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     cursor: pointer;
     font-weight: 600;
 }
 
 .comments__form button:hover {
-    background: #1d4ed8;
+    background: var(--color-primary-hover);
 }
 
 .comments__list {
@@ -51,39 +52,15 @@
 }
 
 .comments__empty {
-    color: #6b7280;
+    color: var(--color-text-muted);
     font-size: 0.92rem;
 }
 
 .comment-item {
-    background: #f8fafc;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
+    background: var(--color-bg-muted);
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-lg);
     padding: 12px;
-}
-
-.comment-item__header {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    margin-bottom: 6px;
-    flex-wrap: wrap;
-}
-
-.comment-item__header span {
-    color: #6b7280;
-    font-size: 0.88rem;
-}
-
-.comment-item__content {
-    color: #1f2937;
-    line-height: 1.5;
-    margin-bottom: 6px;
-}
-
-.comment-item__time {
-    color: #9ca3af;
-    font-size: 0.8rem;
 }
 
 .comment-item__header {
@@ -91,14 +68,89 @@
     justify-content: space-between;
     align-items: flex-start;
     gap: 12px;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
 }
 
 .comment-author {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
     align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+}
+
+.comment-avatar-wrap {
+    flex-shrink: 0;
+}
+
+.comment-avatar-image,
+.comment-avatar-fallback {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+}
+
+.comment-avatar-image {
+    object-fit: cover;
+    display: block;
+    border: 2px solid var(--color-border-soft);
+}
+
+.comment-avatar-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-info));
+    color: var(--color-text-white);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.comment-author-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.comment-author-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.comment-author-row strong {
+    color: var(--color-text);
+    font-size: 0.95rem;
+    line-height: 1.2;
+}
+
+.comment-username {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    margin-top: 2px;
+}
+
+.comment-owner-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: var(--color-primary-soft);
+    color: var(--color-primary-hover);
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.comment-item__content {
+    color: var(--color-text);
+    line-height: 1.5;
+    margin-bottom: 6px;
+}
+
+.comment-item__time {
+    color: var(--color-text-faint);
+    font-size: 0.8rem;
 }
 
 .comment-actions {
@@ -109,22 +161,29 @@
 .comment-actions button,
 .edit-actions button {
     border: none;
-    background: #2563eb;
-    color: white;
+    background: var(--color-primary);
+    color: var(--color-text-white);
     padding: 6px 10px;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     cursor: pointer;
     font-weight: 600;
 }
 
 .comment-actions .danger {
-    background: #dc2626;
+    background: var(--color-danger);
 }
 
 .edit-box input {
     width: 100%;
-    border: 1px solid #d1d5db;
-    border-radius: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
     padding: 10px 12px;
-    background: #ffffff;
+    background: var(--color-bg-surface);
+    color: var(--color-text);
+}
+
+.edit-actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
 }

@@ -20,7 +20,8 @@ try {
             users.first_name,
             users.last_name,
             users.official_role,
-            users.official_role_verified
+            users.official_role_verified,
+            users.profile_picture_url
         FROM posts
         INNER JOIN users ON posts.user_id = users.id
         WHERE posts.barangay_id = :barangay_id

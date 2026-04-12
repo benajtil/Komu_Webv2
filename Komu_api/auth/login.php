@@ -13,25 +13,25 @@ $password = trim($input["password"] ?? "");
 if (!$email || !$password) {
     jsonResponse(false, "Email and password are required", null, 400);
 }
-
 $stmt = $pdo->prepare("
     SELECT
-        id,
-        province_id,
-        municipality_id,
-        barangay_id,
-        first_name,
-        last_name,
-        username,
-        email,
-        role,
-        official_role,
-        official_role_verified,
-        password_hash
-    FROM users
-    WHERE email = :email
+        u.id,
+        u.province_id,
+        u.municipality_id,
+        u.barangay_id,
+        u.first_name,
+        u.last_name,
+        u.username,
+        u.email,
+        u.role,
+        u.official_role,
+        u.official_role_verified,
+        b.name,
+        u.password_hash
+    FROM users u
+    LEFT JOIN barangays b ON u.barangay_id = b.id
+    WHERE u.email = :email
 ");
-
 $stmt->execute(["email" => $email]);
 $user = $stmt->fetch();
 

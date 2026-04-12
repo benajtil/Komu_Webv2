@@ -1,5 +1,6 @@
 .searchbar {
     position: relative;
+    display: flex;
     width: 100%;
     max-width: 420px;
 }
@@ -13,16 +14,13 @@
     padding: 13px 18px;
     padding-left: 44px;
     border: 1px solid #dbe2ea;
-    border-radius: 999px;
-    background: #ffffff;
+    border-radius: var(--radius-full);
+    background: var(--color-bg-surface);
     font-size: 0.95rem;
-    color: #1f2937;
+    color: var(--color-text);
     outline: none;
-    transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease,
-        background 0.2s ease,
-        transform 0.15s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease,
+        background 0.2s ease, transform 0.15s ease;
     box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
 }
 
@@ -31,14 +29,12 @@
 }
 
 .searchbar input:focus {
-    border-color: #2563eb;
+    border-color: var(--color-primary);
     box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
-    background: #fff;
+    background: var(--color-bg-surface);
 }
 
-/* Search icon */
 .searchbar::before {
-    content: "🔍";
     position: absolute;
     top: 12px;
     left: 16px;
@@ -48,16 +44,30 @@
     z-index: 2;
 }
 
+.search-form {
+    position: relative;
+}
+
+.search-icon {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    font-size: 0.95rem;
+    color: #94a3b8;
+    pointer-events: none;
+    z-index: 2;
+}
+
 .search-dropdown {
     position: absolute;
     top: calc(100% + 10px);
     left: 0;
     width: 100%;
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 18px;
-    box-shadow:
-        0 18px 40px rgba(15, 23, 42, 0.12),
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-2xl);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12),
         0 4px 12px rgba(15, 23, 42, 0.06);
     overflow: hidden;
     z-index: 50;
@@ -80,9 +90,7 @@
 .search-item {
     padding: 14px 16px;
     cursor: pointer;
-    transition:
-        background 0.18s ease,
-        transform 0.15s ease;
+    transition: background 0.18s ease, transform 0.15s ease;
     border-bottom: 1px solid #f1f5f9;
     display: flex;
     flex-direction: column;
@@ -94,7 +102,7 @@
 }
 
 .search-item:hover {
-    background: #f8fafc;
+    background: var(--color-bg-muted);
 }
 
 .search-item:active {
@@ -115,10 +123,9 @@
 .search-item p {
     margin: 0;
     font-size: 0.84rem;
-    color: #64748b;
+    color: var(--color-text-muted);
 }
 
-/* Optional smoother badge sizing inside results */
 .search-item .role-badge,
 .search-item [class*="role-badge"] {
     display: inline-flex;
@@ -127,11 +134,10 @@
     font-size: 0.7rem;
     font-weight: 700;
     padding: 4px 10px;
-    border-radius: 999px;
+    border-radius: var(--radius-full);
     white-space: nowrap;
 }
 
-/* Mobile */
 @media (max-width: 640px) {
     .searchbar {
         max-width: 100%;
@@ -149,7 +155,7 @@
     }
 
     .search-dropdown {
-        border-radius: 14px;
+        border-radius: var(--radius-xl);
     }
 
     .search-item {

@@ -1,0 +1,226 @@
+.top-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: var(--navbar-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    background: var(--color-bg-surface);
+    border-bottom: 1px solid #e9edf3;
+}
+
+.top-navbar-left,
+.top-navbar-center,
+.top-navbar-right {
+    display: flex;
+    align-items: center;
+}
+
+.top-navbar-center {
+    flex: 1;
+    justify-content: center;
+    margin: 0 20px;
+}
+
+.top-navbar-right {
+    gap: 14px;
+}
+
+.brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.brand-logo {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+.brand-text {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-text-strong);
+}
+
+.nav-icon-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #334155;
+    text-decoration: none;
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-lg);
+    transition: 0.2s ease;
+}
+
+.nav-icon-link:hover {
+    background: #f1f5f9;
+    color: var(--color-primary-hover);
+}
+
+.profile-dropdown-wrapper {
+    position: relative;
+}
+
+.profile-dropdown-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--color-bg-muted);
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.profile-dropdown-button:hover {
+    background: #f1f5f9;
+}
+
+.profile-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-info));
+    color: var(--color-text-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.1;
+}
+
+.profile-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.profile-role-badge {
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+.dropdown-arrow {
+    color: var(--color-text-muted);
+    transition: transform 0.2s ease;
+}
+
+.dropdown-arrow.open {
+    transform: rotate(180deg);
+}
+
+.profile-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 260px;
+    background: var(--color-bg-surface);
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-2xl);
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.15);
+    padding: 10px;
+}
+
+.dropdown-user-preview {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-bottom: 1px solid #edf2f7;
+    margin-bottom: 6px;
+}
+
+.dropdown-avatar-large {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-info));
+    color: var(--color-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.dropdown-user-name {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-text-strong);
+}
+
+.dropdown-user-username {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+.dropdown-item {
+    width: 100%;
+    border: none;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 10px;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    color: #334155;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background: var(--color-bg-muted);
+    color: var(--color-primary-hover);
+}
+
+.dropdown-divider {
+    height: 1px;
+    background: #edf2f7;
+    margin: 8px 0;
+}
+
+.logout-item {
+    color: var(--color-danger);
+}
+
+.logout-item:hover {
+    background: #fef2f2;
+    color: var(--color-danger-hover);
+}
+
+.profile-avatar-image,
+.dropdown-avatar-image {
+    object-fit: cover;
+    display: block;
+}
+
+.profile-avatar-image {
+    width: 138px;
+    height: 138px;
+    border-radius: 50%;
+    border: 2px solid #e2e8f0;
+}
+
+.dropdown-avatar-image {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 2px solid #e2e8f0;
+}

@@ -2,7 +2,7 @@
     display: inline-flex;
     align-items: center;
     padding: 4px 10px;
-    border-radius: 999px;
+    border-radius: var(--radius-full);
     font-size: 0.78rem;
     font-weight: 700;
     margin-top: 6px;
@@ -39,8 +39,8 @@
 }
 
 .role-badge--mayor {
-    background: #dbeafe;
-    color: #1d4ed8;
+    background: var(--color-primary-soft);
+    color: var(--color-primary-hover);
 }
 
 .role-badge--vice-mayor {
@@ -49,13 +49,13 @@
 }
 
 .role-badge--councilor {
-    background: #cffafe;
+    background: var(--color-info-soft);
     color: #155e75;
 }
 
 .role-badge--governor {
-    background: #fee2e2;
-    color: #b91c1c;
+    background: var(--color-danger-soft);
+    color: var(--color-danger-hover);
 }
 
 .role-badge--vice-governor {
