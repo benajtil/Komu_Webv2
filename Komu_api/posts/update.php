@@ -18,7 +18,14 @@ $userId = $_SESSION["user"]["id"];
 if (!$postId || !$content) {
     jsonResponse(false, "post_id and content are required", null, 400);
 }
+$isPinnedProvided = array_key_exists("is_pinned", $input);
+$isPinned = $isPinnedProvided
+    ? filter_var($input["is_pinned"], FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE)
+    : null;
 
+if ($isPinnedProvided) {
+    $fields[] = "is_pinned = :is_pinned";
+}
 $checkStmt = $pdo->prepare("
     SELECT id, user_id
     FROM posts

@@ -1,5 +1,27 @@
 import API_BASE_URL from "./api";
 
+async function parseApiResponse(response) {
+    const rawText = await response.text();
+
+    let result;
+    try {
+        result = rawText ? JSON.parse(rawText) : {};
+    } catch {
+        throw new Error(rawText || `Server returned ${response.status} ${response.statusText}`);
+    }
+
+    if (!response.ok || result?.success === false) {
+        const detailedMessage =
+            typeof result?.data === "string" && result.data.trim() !== ""
+                ? result.data
+                : result?.message || `Request failed with status ${response.status}`;
+
+        throw new Error(detailedMessage);
+    }
+
+    return result;
+}
+
 export async function createPost(postData) {
     const response = await fetch(`${API_BASE_URL}/posts/create.php`, {
         method: "POST",
@@ -10,7 +32,7 @@ export async function createPost(postData) {
         body: JSON.stringify(postData),
     });
 
-    return response.json();
+    return parseApiResponse(response);
 }
 
 export async function getPostsByBarangay(barangayId) {
@@ -22,7 +44,7 @@ export async function getPostsByBarangay(barangayId) {
         }
     );
 
-    return response.json();
+    return parseApiResponse(response);
 }
 
 export async function updatePost(postData) {
@@ -35,7 +57,7 @@ export async function updatePost(postData) {
         body: JSON.stringify(postData),
     });
 
-    return response.json();
+    return parseApiResponse(response);
 }
 
 export async function deletePost(postId) {
@@ -48,5 +70,18 @@ export async function deletePost(postId) {
         body: JSON.stringify({ post_id: postId }),
     });
 
-    return response.json();
+    return parseApiResponse(response);
+}
+
+export async function reportPost(reportData) {
+    const response = await fetch(`${API_BASE_URL}/posts/report.php`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify(reportData),
+    });
+
+    return parseApiResponse(response);
 }

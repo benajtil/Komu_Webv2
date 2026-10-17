@@ -3,7 +3,9 @@ require_once "../config/cors.php";
 require_once "../config/database.php";
 require_once "../helpers/response.php";
 
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 if (!isset($_SESSION["user"])) {
     jsonResponse(false, "Unauthorized", null, 401);
@@ -16,9 +18,9 @@ if (!in_array($reviewer["role"], $allowedRoles, true)) {
     jsonResponse(false, "Forbidden", null, 403);
 }
 
-$userId = $_GET["user_id"] ?? null;
+$userId = (int)($_GET["user_id"] ?? 0);
 
-if (!$userId) {
+if ($userId <= 0) {
     jsonResponse(false, "user_id is required", null, 400);
 }
 
@@ -34,6 +36,8 @@ try {
             u.valid_id_path,
             u.verification_status,
             u.rejection_reason,
+            u.barangay_id,
+            u.municipality_id,
             u.created_at,
             p.name AS province_name,
             m.name AS municipality_name,
@@ -58,9 +62,16 @@ try {
 
     if (
         $reviewer["role"] === "barangay_admin" &&
-        (int)$reviewer["barangay_id"] !== (int)$pdo->query("SELECT barangay_id FROM users WHERE id = " . (int)$userId)->fetchColumn()
+        (int)$reviewer["barangay_id"] !== (int)$user["barangay_id"]
     ) {
-        jsonResponse(false, "Forbidden", null, 403);
+        jsonResponse(false, "Forbidden: outside your barangay", null, 403);
+    }
+
+    if (
+        $reviewer["role"] === "municipal_admin" &&
+        (int)$reviewer["municipality_id"] !== (int)$user["municipality_id"]
+    ) {
+        jsonResponse(false, "Forbidden: outside your municipality", null, 403);
     }
 
     $historyStmt = $pdo->prepare("
@@ -83,11 +94,19 @@ try {
 
     $history = $historyStmt->fetchAll(PDO::FETCH_ASSOC);
 
+    $user["id"] = (int)$user["id"];
+    $user["barangay_id"] = $user["barangay_id"] !== null ? (int)$user["barangay_id"] : null;
+    $user["municipality_id"] = $user["municipality_id"] !== null ? (int)$user["municipality_id"] : null;
+
+    foreach ($history as &$item) {
+        $item["id"] = (int)$item["id"];
+    }
+    unset($item);
+
     jsonResponse(true, "User details fetched successfully", [
         "user" => $user,
         "history" => $history
     ]);
-
-} catch (PDOException $e) {
+} catch (Throwable $e) {
     jsonResponse(false, "Failed to fetch user details", $e->getMessage(), 500);
 }

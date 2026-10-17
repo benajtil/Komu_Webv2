@@ -6,12 +6,75 @@
     margin-bottom: 20px;
 }
 
+.admin-page-header--split {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
 .admin-page-header h1 {
     font-size: 2rem;
     margin-bottom: 6px;
 }
 
 .admin-page-header p {
+    color: var(--color-text-muted);
+}
+
+.admin-page-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.admin-role-chip,
+.admin-counter-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    border: 1px solid var(--color-border-soft);
+    background: var(--color-bg-soft);
+    color: var(--color-text);
+}
+
+.admin-role-chip--super_admin {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--color-danger);
+}
+
+.admin-role-chip--municipal_admin {
+    background: rgba(245, 158, 11, 0.12);
+    color: #b45309;
+}
+
+.admin-role-chip--barangay_admin {
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--color-primary);
+}
+
+.admin-scope-banner {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-card);
+    padding: 16px 18px;
+    margin-bottom: 18px;
+}
+
+.admin-scope-banner strong {
+    color: var(--color-text);
+}
+
+.admin-scope-banner span {
     color: var(--color-text-muted);
 }
 
@@ -24,6 +87,15 @@
     margin-bottom: 18px;
 }
 
+.admin-card--error {
+    border-color: rgba(239, 68, 68, 0.2);
+    background: rgba(239, 68, 68, 0.05);
+}
+
+.admin-card--tips {
+    background: linear-gradient(180deg, rgba(37, 99, 235, 0.04), transparent);
+}
+
 .admin-card__header {
     display: flex;
     justify-content: space-between;
@@ -34,6 +106,13 @@
 
 .admin-card__header h3 {
     font-size: 1.1rem;
+    margin: 0;
+}
+
+.admin-subtitle {
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+    margin-top: 4px;
 }
 
 .muted-text {
@@ -66,33 +145,53 @@
 }
 
 .stats-card--blue {
-    background: linear-gradient(135deg,
-            var(--color-primary),
-            var(--color-primary-hover));
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
 }
 
 .stats-card--green {
-    background: linear-gradient(135deg,
-            var(--color-success),
-            var(--color-success-hover));
+    background: linear-gradient(135deg, var(--color-success), var(--color-success-hover));
 }
 
 .stats-card--amber {
-    background: linear-gradient(135deg,
-            var(--color-warning),
-            var(--color-warning-hover));
+    background: linear-gradient(135deg, var(--color-warning), var(--color-warning-hover));
 }
 
 .stats-card--red {
-    background: linear-gradient(135deg,
-            var(--color-danger),
-            var(--color-danger-hover));
+    background: linear-gradient(135deg, var(--color-danger), var(--color-danger-hover));
 }
 
 .location-stats-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
+}
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.overview-card {
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-card);
+    padding: 18px;
+}
+
+.overview-card__label {
+    display: block;
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+    margin-bottom: 10px;
+}
+
+.overview-card__value {
+    color: var(--color-text);
+    font-size: 1.9rem;
+    font-weight: 800;
 }
 
 .mini-table-wrap,
@@ -158,10 +257,12 @@
     margin-top: 14px;
     display: flex;
     gap: 10px;
+    flex-wrap: wrap;
 }
 
 .admin-filter-actions button,
-.role-editor-box button {
+.role-editor-box button,
+.admin-page-actions button {
     border: none;
     background: var(--color-primary);
     color: var(--color-text-white);
@@ -172,7 +273,8 @@
 }
 
 .admin-filter-actions button:hover,
-.role-editor-box button:hover {
+.role-editor-box button:hover,
+.admin-page-actions button:hover {
     background: var(--color-primary-hover);
 }
 
@@ -182,7 +284,7 @@
 
 .admin-main-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(360px, 0.9fr);
+    grid-template-columns: minmax(0, 1.45fr) minmax(360px, 0.95fr);
     gap: 20px;
     align-items: start;
 }
@@ -296,11 +398,35 @@
     color: var(--color-text-faint);
 }
 
+.admin-feature-list {
+    display: grid;
+    gap: 12px;
+}
+
+.admin-feature-item {
+    border: 1px solid var(--color-border-soft);
+    background: var(--color-bg-soft);
+    border-radius: var(--radius-xl);
+    padding: 12px 14px;
+}
+
+.admin-feature-item strong {
+    display: block;
+    color: var(--color-text);
+    margin-bottom: 4px;
+}
+
+.admin-feature-item span {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
 @media (max-width: 1200px) {
 
     .stats-grid,
     .location-stats-grid,
-    .admin-filters-grid {
+    .admin-filters-grid,
+    .overview-grid {
         grid-template-columns: 1fr 1fr;
     }
 
@@ -314,15 +440,149 @@
 }
 
 @media (max-width: 720px) {
+    .admin-page-header--split {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 
     .stats-grid,
     .location-stats-grid,
     .admin-filters-grid,
-    .details-grid {
+    .details-grid,
+    .overview-grid {
         grid-template-columns: 1fr;
     }
 
     .detail-box--full {
         grid-column: auto;
     }
+
+    .admin-filter-actions,
+    .admin-page-actions {
+        width: 100%;
+    }
+}
+
+.user-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.user-cell__avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+    color: var(--color-text-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.user-cell__meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.user-cell__meta strong {
+    color: var(--color-text);
+    line-height: 1.2;
+}
+
+.user-cell__meta span {
+    color: var(--color-text-muted);
+    font-size: 0.86rem;
+}
+
+.role-pill,
+.status-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border: 1px solid var(--color-border-soft);
+    background: var(--color-bg-soft);
+    color: var(--color-text);
+}
+
+.role-pill--super_admin {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--color-danger);
+}
+
+.role-pill--municipal_admin {
+    background: rgba(245, 158, 11, 0.12);
+    color: #b45309;
+}
+
+.role-pill--barangay_admin {
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--color-primary);
+}
+
+.role-pill--resident {
+    background: rgba(107, 114, 128, 0.1);
+    color: var(--color-text-muted);
+}
+
+.status-chip--approved {
+    background: rgba(34, 197, 94, 0.12);
+    color: #15803d;
+}
+
+.status-chip--pending {
+    background: rgba(245, 158, 11, 0.12);
+    color: #b45309;
+}
+
+.status-chip--rejected {
+    background: rgba(239, 68, 68, 0.12);
+    color: var(--color-danger);
+}
+
+.status-chip--request-update {
+    background: rgba(59, 130, 246, 0.12);
+    color: var(--color-primary);
+}
+
+.admin-table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.admin-input,
+.admin-textarea {
+    width: 100%;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 12px 14px;
+    background: var(--color-bg-surface);
+    color: var(--color-text);
+}
+
+.admin-input:focus,
+.admin-textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+.admin-textarea {
+    resize: vertical;
+}
+
+.admin-hint-text {
+    margin-top: 10px;
+    font-size: 0.9rem;
 }

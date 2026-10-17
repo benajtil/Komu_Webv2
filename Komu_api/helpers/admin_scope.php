@@ -1,6 +1,6 @@
 <?php
 
-function getAdminScope(array $currentUser): array
+function getAdminScope(array $currentUser, string $tableAlias = "u"): array
 {
     $role = $currentUser["role"] ?? null;
 
@@ -13,21 +13,41 @@ function getAdminScope(array $currentUser): array
     }
 
     if ($role === "municipal_admin") {
+        $municipalityId = (int)($currentUser["municipality_id"] ?? 0);
+
+        if ($municipalityId <= 0) {
+            return [
+                "allowed" => false,
+                "where_sql" => "",
+                "params" => []
+            ];
+        }
+
         return [
             "allowed" => true,
-            "where_sql" => "u.municipality_id = :scope_municipality_id",
+            "where_sql" => "{$tableAlias}.municipality_id = :scope_municipality_id",
             "params" => [
-                "scope_municipality_id" => $currentUser["municipality_id"] ?? 0
+                "scope_municipality_id" => $municipalityId
             ]
         ];
     }
 
     if ($role === "barangay_admin") {
+        $barangayId = (int)($currentUser["barangay_id"] ?? 0);
+
+        if ($barangayId <= 0) {
+            return [
+                "allowed" => false,
+                "where_sql" => "",
+                "params" => []
+            ];
+        }
+
         return [
             "allowed" => true,
-            "where_sql" => "u.barangay_id = :scope_barangay_id",
+            "where_sql" => "{$tableAlias}.barangay_id = :scope_barangay_id",
             "params" => [
-                "scope_barangay_id" => $currentUser["barangay_id"] ?? 0
+                "scope_barangay_id" => $barangayId
             ]
         ];
     }

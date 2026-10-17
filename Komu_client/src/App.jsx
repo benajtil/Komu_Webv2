@@ -1,6 +1,8 @@
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import ProtectedRoute from "./components/ProtectedRoute";
 import RoleProtectedRoute from "./components/RoleProtectedRoute";
+import PublicOnlyRoute from "./components/PublicOnlyRoute";
+
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import FeedPage from "./pages/FeedPage";
@@ -11,6 +13,7 @@ import ProfilePage from "./pages/ProfilePage";
 import EditProfilePage from "./pages/EditProfilePage";
 import ProfileSettingsPage from "./pages/ProfileSettingsPage";
 import TopNavbar from "./components/TopNavbar";
+import ConcernSubmissionPage from "./pages/ConcernSubmissionPage";
 
 export default function App() {
   const location = useLocation();
@@ -25,9 +28,32 @@ export default function App() {
       <main className="app-main">
         <Routes>
           <Route path="/" element={<Navigate to="/feed" replace />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
 
+          <Route
+            path="/login"
+            element={
+              <PublicOnlyRoute>
+                <LoginPage />
+              </PublicOnlyRoute>
+            }
+          />
+
+          <Route
+            path="/register"
+            element={
+              <PublicOnlyRoute>
+                <RegisterPage />
+              </PublicOnlyRoute>
+            }
+          />
+          <Route
+            path="/concerns"
+            element={
+              <ProtectedRoute>
+                <ConcernSubmissionPage />
+              </ProtectedRoute>
+            }
+          />
           <Route
             path="/search"
             element={

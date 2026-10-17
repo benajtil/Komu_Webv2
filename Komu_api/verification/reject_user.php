@@ -4,7 +4,9 @@ require_once "../config/database.php";
 require_once "../helpers/response.php";
 require_once "../helpers/admin_scope.php";
 
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 if (!isset($_SESSION["user"])) {
     jsonResponse(false, "Unauthorized", null, 401);
@@ -17,12 +19,12 @@ if (!$scope["allowed"]) {
     jsonResponse(false, "Forbidden", null, 403);
 }
 
-$input = json_decode(file_get_contents("php://input"), true);
+$input = json_decode(file_get_contents("php://input"), true) ?? [];
 
-$userId = $input["user_id"] ?? null;
+$userId = (int)($input["user_id"] ?? 0);
 $remarks = trim($input["remarks"] ?? "");
 
-if (!$userId) {
+if ($userId <= 0) {
     jsonResponse(false, "user_id is required", null, 400);
 }
 
@@ -70,16 +72,17 @@ try {
 
     $updateStmt = $pdo->prepare("
         UPDATE users
-        SET verification_status = 'rejected',
-            finalized_by_user_id = :finalized_by_user_id,
-            finalized_by_role = :finalized_by_role,
-            finalized_at = CURRENT_TIMESTAMP,
-            rejection_reason = :rejection_reason
+        SET
+            verification_status = 'rejected',
+            is_verified = FALSE,
+            verified_by = :verified_by,
+            verified_at = CURRENT_TIMESTAMP,
+            rejection_reason = :rejection_reason,
+            updated_at = CURRENT_TIMESTAMP
         WHERE id = :user_id
     ");
     $updateStmt->execute([
-        "finalized_by_user_id" => $reviewer["id"],
-        "finalized_by_role" => $reviewer["role"],
+        "verified_by" => (int)$reviewer["id"],
         "rejection_reason" => $remarks,
         "user_id" => $userId
     ]);
@@ -102,7 +105,7 @@ try {
     ");
     $logStmt->execute([
         "user_id" => $userId,
-        "reviewer_user_id" => $reviewer["id"],
+        "reviewer_user_id" => (int)$reviewer["id"],
         "reviewer_role" => $reviewer["role"],
         "remarks" => $remarks
     ]);
@@ -110,10 +113,10 @@ try {
     $pdo->commit();
 
     jsonResponse(true, "User rejected successfully");
-
-} catch (PDOException $e) {
+} catch (Throwable $e) {
     if ($pdo->inTransaction()) {
         $pdo->rollBack();
     }
+
     jsonResponse(false, "Failed to reject user", $e->getMessage(), 500);
 }
