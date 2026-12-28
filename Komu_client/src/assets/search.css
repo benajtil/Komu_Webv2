@@ -1,0 +1,104 @@
+.search-panel-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.search-bar-card,
+.search-results-card {
+    background: var(--color-bg-surface);
+    border-radius: var(--radius-2xl);
+    padding: 18px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--color-border-soft);
+}
+
+.search-bar-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.search-input {
+    flex: 1;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: 12px 14px;
+    background: var(--color-bg-soft);
+    color: var(--color-text);
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    background: var(--color-bg-surface);
+}
+
+.search-clear-btn {
+    border: none;
+    background: var(--color-border-soft);
+    color: #111827;
+    padding: 10px 14px;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.search-scope-note {
+    margin-top: 10px;
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+}
+
+.search-sections {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.search-section h4 {
+    margin-bottom: 10px;
+}
+
+.search-item {
+    border: 1px solid var(--color-border-soft);
+    background: var(--color-bg-soft);
+    border-radius: var(--radius-xl);
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+.search-item__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.search-item__content {
+    color: var(--color-text-soft);
+    margin: 6px 0;
+    line-height: 1.5;
+}
+
+.activity-type-pill {
+    background: var(--color-primary-soft);
+    color: var(--color-primary-hover);
+    padding: 4px 8px;
+    border-radius: var(--radius-full);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+@media (max-width: 768px) {
+    .search-sections {
+        grid-template-columns: 1fr;
+    }
+
+    .search-bar-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

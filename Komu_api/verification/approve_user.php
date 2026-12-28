@@ -1,0 +1,117 @@
+<?php
+require_once "../config/cors.php";
+require_once "../config/database.php";
+require_once "../helpers/response.php";
+require_once "../helpers/admin_scope.php";
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+if (!isset($_SESSION["user"])) {
+    jsonResponse(false, "Unauthorized", null, 401);
+}
+
+$reviewer = $_SESSION["user"];
+$scope = getAdminScope($reviewer);
+
+if (!$scope["allowed"]) {
+    jsonResponse(false, "Forbidden", null, 403);
+}
+
+$input = json_decode(file_get_contents("php://input"), true) ?? [];
+
+$userId = (int)($input["user_id"] ?? 0);
+$remarks = trim($input["remarks"] ?? "");
+
+if ($userId <= 0) {
+    jsonResponse(false, "user_id is required", null, 400);
+}
+
+try {
+    $pdo->beginTransaction();
+
+    $stmt = $pdo->prepare("
+        SELECT id, barangay_id, municipality_id, verification_status
+        FROM users
+        WHERE id = :user_id
+        LIMIT 1
+    ");
+    $stmt->execute(["user_id" => $userId]);
+    $targetUser = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if (!$targetUser) {
+        $pdo->rollBack();
+        jsonResponse(false, "User not found", null, 404);
+    }
+
+    if ($targetUser["verification_status"] !== "pending") {
+        $pdo->rollBack();
+        jsonResponse(false, "Only pending users can be approved", null, 400);
+    }
+
+    if (
+        $reviewer["role"] === "municipal_admin" &&
+        (int)$reviewer["municipality_id"] !== (int)$targetUser["municipality_id"]
+    ) {
+        $pdo->rollBack();
+        jsonResponse(false, "Forbidden: outside your municipality", null, 403);
+    }
+
+    if (
+        $reviewer["role"] === "barangay_admin" &&
+        (int)$reviewer["barangay_id"] !== (int)$targetUser["barangay_id"]
+    ) {
+        $pdo->rollBack();
+        jsonResponse(false, "Forbidden: outside your barangay", null, 403);
+    }
+
+    $updateStmt = $pdo->prepare("
+        UPDATE users
+        SET
+            verification_status = 'approved',
+            is_verified = TRUE,
+            verified_by = :verified_by,
+            verified_at = CURRENT_TIMESTAMP,
+            rejection_reason = NULL,
+            updated_at = CURRENT_TIMESTAMP
+        WHERE id = :user_id
+    ");
+    $updateStmt->execute([
+        "verified_by" => (int)$reviewer["id"],
+        "user_id" => $userId
+    ]);
+
+    $logStmt = $pdo->prepare("
+        INSERT INTO user_verifications (
+            user_id,
+            reviewer_user_id,
+            reviewer_role,
+            action,
+            remarks
+        )
+        VALUES (
+            :user_id,
+            :reviewer_user_id,
+            :reviewer_role,
+            'approve',
+            :remarks
+        )
+    ");
+    $logStmt->execute([
+        "user_id" => $userId,
+        "reviewer_user_id" => (int)$reviewer["id"],
+        "reviewer_role" => $reviewer["role"],
+        "remarks" => $remarks !== "" ? $remarks : null
+    ]);
+
+    $pdo->commit();
+
+    jsonResponse(true, "User approved successfully");
+} catch (Throwable $e) {
+    if ($pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
+
+    jsonResponse(false, "Failed to approve user", $e->getMessage(), 500);
+}

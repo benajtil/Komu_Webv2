@@ -1,0 +1,33 @@
+# Node
+node_modules/
+dist/
+build/
+
+# Logs
+*.log
+
+# Environment
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# VSCode
+.vscode/
+
+# PHP config (IMPORTANT)
+Komu_api/config/database.local.php
+Komu_api/uploads/valid_ids/
+
+# Uploads (VERY IMPORTANT - user IDs)
+Komu_api/uploads/
+
+# Temp files
+*.tmp
+
+# Cache
+.cache/
+
+# Archives (can contain uploads or local config)
+*.zip
