@@ -28,3 +28,6 @@ Komu_api/uploads/
 
 # Cache
 .cache/
+
+# Archives (can contain uploads or local config)
+*.zip

@@ -13,7 +13,7 @@ import { officialRoleMeta } from "../utils/officialRoleMeta";
 import FeedLeftSidebar from "../components/feed/FeedLeftSidebar";
 import FeedComposer from "../components/feed/FeedComposer";
 import FeedPostsList from "../components/feed/FeedPostsList";
-import FeedRightSidebar from "../components/feed/FeedRightSidebar";
+import FeedRightSidebar from "../components/feed/FeedRightSideBar";
 import PageShell from "../components/layout/PageShell";
 
 const DEFAULT_POLL_OPTIONS = ["", ""];

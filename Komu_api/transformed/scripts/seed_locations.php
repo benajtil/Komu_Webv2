@@ -1,13 +1,7 @@
 <?php
 
 // 🔧 DATABASE CONFIG
-$pdo = new PDO(
-    "pgsql:host=localhost;port=5432;dbname=Komu",
-    "postgres",
-    ""
-);
-
-$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+require __DIR__ . "/../../config/database.php";
 
 // 📂 FILE PATHS
 $base = __DIR__ . "/..";
